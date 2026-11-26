@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анастасия Борисевич — Креативный и линейный продюсер • Digital PM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #F9F8F6;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #F2EFE9;
+            --text-ink: #181716;
+            --text-body: #4A4742;
+            --text-muted: #7C776F;
+            --accent: #7A4B3A;
+            --accent-hover: #5E3729;
+            --accent-tint: rgba(122, 75, 58, 0.08);
+            --border-hairline: #E6E1D8;
+            --border-strong: #CFC8BC;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            padding: 40px 24px 80px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* TOP BAR */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 24px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border-hairline);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: var(--text-ink);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--accent);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 270px;
+            gap: 48px;
+            align-items: center;
+            margin-bottom: 64px;
+        }
+
+        .eyebrow {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 3.6rem;
+            font-weight: 600;
+            line-height: 1.04;
+            letter-spacing: -0.02em;
+            color: var(--text-ink);
+            margin-bottom: 20px;
+        }
+
+        .hero-summary {
+            font-size: 1.05rem;
+            color: var(--text-body);
+            max-width: 540px;
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--text-ink);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 13px 24px;
+            border-radius: var(--radius-sm);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: transparent;
+            color: var(--text-ink);
+            border: 1px solid var(--border-strong);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-ink);
+            background-color: var(--bg-surface);
+        }
+
+        .hero-portrait-frame {
+            position: relative;
+            background: var(--bg-surface);
+            padding: 10px;
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 40px -15px rgba(24, 23, 22, 0.08);
+        }
+
+        .hero-portrait {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            object-position: center 22%;
+            border-radius: 14px;
+            display: block;
+            background-color: var(--bg-subtle);
+        }
+
+        /* SECTION HEADERS */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-bottom: 14px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2.1rem;
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--text-ink);
+        }
+
+        .section-num {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* CASES GRID */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 64px;
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+        .card-accent-border {
+            border-top: 3px solid var(--accent);
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--text-ink);
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 0.94rem;
+            color: var(--text-body);
+            margin-bottom: 24px;
+        }
+
+        .artifact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        .artifact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-ink);
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            text-decoration: none;
+            padding: 7px 12px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .artifact-link:hover {
+            background-color: var(--accent-tint);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* EDUCATION & TRACKS */
+        .edu-block {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 28px;
+        }
+
+        .edu-period {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+        }
+
+        .edu-name {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-ink);
+            margin-bottom: 6px;
+        }
+
+        .edu-desc {
+            font-size: 0.92rem;
+            color: var(--text-body);
+        }
+
+        /* COMPETENCIES & BACKGROUND */
+        .split-panel {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 40px;
+            margin-bottom: 64px;
+        }
+
+        .skill-category {
+            margin-bottom: 24px;
+        }
+
+        .skill-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .skill-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: var(--bg-canvas);
+            color: var(--text-ink);
+            border: 1px solid var(--border-hairline);
+        }
+
+        .tag-core {
+            background-color: var(--accent-tint);
+            color: var(--accent);
+            border-color: rgba(122, 75, 58, 0.2);
+            font-weight: 600;
+        }
+
+        .background-note {
+            background-color: var(--bg-subtle);
+            border-radius: var(--radius-md);
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .note-badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .note-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text-ink);
+            margin-bottom: 12px;
+        }
+
+        .note-text {
+            font-size: 0.9rem;
+            color: var(--text-body);
+            margin-bottom: 18px;
+        }
+
+        .note-footer {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            padding-top: 14px;
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        /* REVIEWS & HH.RU */
+        .review-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-quote {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            line-height: 1.45;
+            color: var(--text-ink);
+            margin-bottom: 20px;
+        }
+
+        .review-author-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-hairline);
+            gap: 12px;
+        }
+
+        .author-name {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-ink);
+        }
+
+        .author-role {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .verify-pill {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: var(--accent-tint);
+            white-space: nowrap;
+            transition: background-color 0.2s ease;
+        }
+
+        .verify-pill:hover {
+            background-color: rgba(122, 75, 58, 0.16);
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-hairline);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        footer a {
+            color: var(--text-ink);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 820px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .hero-portrait-frame {
+                max-width: 260px;
+                order: -1;
+            }
+            .hero-portrait {
+                height: 290px;
+            }
+            h1 {
+                font-size: 2.8rem;
+            }
+            .grid-2, .split-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <div class="status-indicator">
+            <span class="status-dot"></span>
+            Открыта к проектам и стажировкам
+        </div>
+        <div>Москва • Продюсирование & Digital PM</div>
+    </div>
+
+    <header class="hero">
+        <div>
+            <div class="eyebrow">Креативный и линейный продюсер</div>
+            <h1>Анастасия Борисевич</h1>
+            <p class="hero-summary">
+                Объединяю разработку сценариев и организацию съемок с системным управлением процессами: веду проекты от идеи до релиза в рамках бюджета и дедлайнов.
+            </p>
+            <div class="action-bar">
+                <a href="https://t.me/nastyushkaxxs" target="_blank" class="btn-primary">Написать в Telegram</a>
+                <!-- Вставьте прямую ссылку на ваше резюме hh.ru вместо # -->
+                <a href="#" target="_blank" class="btn-outline">Резюме на hh.ru ↗</a>
+                <a href="tel:+79161427463" class="btn-outline">+7 (916) 142-74-63</a>
+            </div>
+        </div>
+
+        <div class="hero-portrait-frame">
+            <img src="photo.jpg" alt="Анастасия Борисевич" class="hero-portrait">
+        </div>
+    </header>
+
+    <div class="section-header">
+        <h2 class="section-title">Кейсы и артефакты</h2>
+        <span class="section-num">01 / Продакшн и менеджмент</span>
+    </div>
+
+    <div class="grid-2">
+        <article class="card card-accent-border">
+            <div>
+                <div class="card-meta">
+                    <span>Линейное продюсирование</span>
+                    <span>Продюсер проекта</span>
+                </div>
+                <h3>Короткометражный фильм</h3>
+                <p>
+                    Собрала и скоординировала съемочную группу, составила календарно-постановочный план (КПП), закрыла подбор локаций и обеспечила соблюдение тайминга смен на площадке.
+                </p>
+            </div>
+            <div class="artifact-row">
+                <!-- Замените # на ссылки на Яндекс Диск / Google Диск / VK Видео -->
+                <a href="#" target="_blank" class="artifact-link">Тизер фильма ↗</a>
+                <a href="#" target="_blank" class="artifact-link">Бэкстейдж ↗</a>
+                <a href="#" target="_blank" class="artifact-link">КПП и смета ↗</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <div>
+                <div class="card-meta">
+                    <span>Видеопродакшн</span>
+                    <span>Автор и продюсер</span>
+                </div>
+                <h3>Два репортажных и тематических сюжета</h3>
+                <p>
+                    Провела полный цикл производства двух выпусков: от питчинга темы и договоренностей с героями до организации съемочного дня и контроля финального монтажа.
+                </p>
+            </div>
+            <div class="artifact-row">
+                <a href="#" target="_blank" class="artifact-link">Сюжет №1 ↗</a>
+                <a href="#" target="_blank" class="artifact-link">Сюжет №2 ↗</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <div>
+                <div class="card-meta">
+                    <span>Сценаристика</span>
+                    <span>Сценарист / Креатор</span>
+                </div>
+                <h3>Сценарии и эфирные подводки</h3>
+                <p>
+                    Разработка драматургии видеороликов, написание цепляющих подводок для ведущих и адаптация структуры выпуска под удержание внимания аудитории с первых секунд.
+                </p>
+            </div>
+            <div class="artifact-row">
+                <a href="#" target="_blank" class="artifact-link">Примеры сценариев ↗</a>
+                <a href="#" target="_blank" class="artifact-link">Тексты подводок ↗</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <div>
+                <div class="card-meta">
+                    <span>Продукт и ивенты</span>
+                    <span>Проджект-менеджер</span>
+                </div>
+                <h3>Стартап-проект и игры «Сквиз»</h3>
+                <p>
+                    Командная проверка продуктовых гипотез и распределение задач в стартапе, а также операционная координация и контроль тайминга на интеллектуальных играх «Сквиз».
+                </p>
+            </div>
+            <div class="artifact-row">
+                <a href="#" target="_blank" class="artifact-link">Питч-дек стартапа ↗</a>
+                <a href="#" target="_blank" class="artifact-link">Схема BPMN ↗</a>
+            </div>
+        </article>
+    </div>
+
+    <div class="section-header">
+        <h2 class="section-title">Образование</h2>
+        <span class="section-num">02 / Бизнес и кино</span>
+    </div>
+
+    <div class="grid-2">
+        <div class="edu-block">
+            <div class="edu-period">2025 – 2029 • Бакалавриат (2 курс)</div>
+            <div class="edu-name">Финансовый университет при Правительстве РФ</div>
+            <div class="edu-desc">Управление бизнесом / Менеджмент — системная база по планированию, моделированию процессов и аналитике.</div>
+        </div>
+        <div class="edu-block">
+            <div class="edu-period">2026 – 2027 • Профессиональная подготовка</div>
+            <div class="edu-name">Высшая Школа Останкино</div>
+            <div class="edu-desc">Продюсер кино и ТВ — практика организации съемочного процесса, драматургии и работы на площадке.</div>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <h2 class="section-title">Компетенции и бэкграунд</h2>
+        <span class="section-num">03 / Стек и дисциплина</span>
+    </div>
+
+    <div class="split-panel">
+        <div>
+            <div class="skill-category">
+                <div class="skill-label">Продюсирование и креатив</div>
+                <div class="tags">
+                    <span class="tag tag-core">Сценарии и подводки</span>
+                    <span class="tag tag-core">Линейное продюсирование</span>
+                    <span class="tag tag-core">Организация съемок</span>
+                    <span class="tag">Координация команд</span>
+                    <span class="tag">Тайм-менеджмент</span>
+                    <span class="tag">Многозадачность</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <div class="skill-label">Управление, аналитика и языки</div>
+                <div class="tags">
+                    <span class="tag">BPMN (моделирование процессов)</span>
+                    <span class="tag">MS Project</span>
+                    <span class="tag">R и R-Studio</span>
+                    <span class="tag">Excel / PowerPoint</span>
+                    <span class="tag">Русский (родной)</span>
+                    <span class="tag">Английский</span>
+                </div>
+            </div>
+        </div>
+
+        <aside class="background-note">
+            <div>
+                <div class="note-badge">Спортивный бэкграунд</div>
+                <div class="note-title">Мастер спорта по художественной гимнастике</div>
+                <p class="note-text">
+                    Профессиональный спорт сформировал высокую стрессоустойчивость, умение держать концентрацию в форс-мажорах и доводить задачи до результата в жестких дедлайнах.
+                </p>
+            </div>
+            <div class="note-footer">
+                <strong>Организация событий:</strong> Форум «Pro-город», Московская и Всероссийские олимпиады школьников, Дни науки, хакатоны и кейс-чемпионаты.
+            </div>
+        </aside>
+    </div>
+
+    <div class="section-header">
+        <h2 class="section-title">Рекомендации и отзывы</h2>
+        <span class="section-num">04 / Верификация hh.ru и Сетка</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 0;">
+        <div class="review-card">
+            <p class="review-quote">
+                «Здесь будет цитата руководителя или куратора проекта — о вашей ответственности, скорости включения в задачи и работе на площадке.»
+            </p>
+            <div class="review-author-row">
+                <div>
+                    <div class="author-name">Имя Фамилия Рекомендателя</div>
+                    <div class="author-role">Должность / Компания или куратор курса</div>
+                </div>
+                <!-- Вставьте ссылку на резюме hh.ru вместо # -->
+                <a href="#" target="_blank" class="verify-pill">Профиль на hh.ru ↗</a>
+            </div>
+        </div>
+
+        <div class="review-card">
+            <p class="review-quote">
+                «Отзыв коллеги по съемочной группе или стартап-команде — о системном подходе, умении структурировать хаос и держать сроки.»
+            </p>
+            <div class="review-author-row">
+                <div>
+                    <div class="author-name">Имя Фамилия Коллеги</div>
+                    <div class="author-role">Режиссер / Тимлид проекта</div>
+                </div>
+                <!-- Вставьте ссылку на профиль в Сетке вместо # -->
+                <a href="#" target="_blank" class="verify-pill">Отзыв в Сетке ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div>Анастасия Борисевич • Москва</div>
+        <div>
+            <a href="mailto:nastyushka.x@icloud.com">nastyushka.x@icloud.com</a> &nbsp;•&nbsp;
+            <a href="https://t.me/nastyushkaxxs" target="_blank">@nastyushkaxxs</a>
+        </div>
+    </footer>
+
+</div>
+
+</body>
+</html>
